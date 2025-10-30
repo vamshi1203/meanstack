@@ -38,6 +38,14 @@ import { Employee } from '../employee';
       (submit)="submitForm()"
     >
       <mat-form-field>
+        <mat-label>Employee Id</mat-label>
+        <input matInput placeholder="Id" formControlName="id" required />
+        @if (id.invalid){
+        <mat-error>Id must be in the numbers</mat-error>
+        }
+      </mat-form-field>
+
+      <mat-form-field>
         <mat-label>Name</mat-label>
         <input matInput placeholder="Name" formControlName="name" required />
         @if (name.invalid) {
@@ -55,6 +63,19 @@ import { Employee } from '../employee';
         />
         @if (position.invalid) {
         <mat-error>Position must be at least 5 characters long.</mat-error>
+        }
+      </mat-form-field>
+
+      <mat-form-field>
+        <mat-label>Department</mat-label>
+        <input
+          matInput
+          placeholder="Department"
+          formControlName="department"
+          required
+        />
+        @if (department.invalid) {
+        <mat-error>Department must be at least 2 characters long.</mat-error>
         }
       </mat-form-field>
 
@@ -91,26 +112,35 @@ export class EmployeeFormComponent {
   formSubmitted = new EventEmitter<Employee>();
 
   employeeForm = this.formBuilder.group({
+    id: [0,[Validators.required]],
     name: ['', [Validators.required, Validators.minLength(3)]],
     position: ['', [Validators.required, Validators.minLength(5)]],
+    department: ['', [Validators.required, Validators.minLength(2)]],
     level: ['junior', [Validators.required]],
   });
 
   constructor(private formBuilder: FormBuilder) {
     effect(() => {
       this.employeeForm.setValue({
+        id: this.initialState()?.id || 0,
         name: this.initialState()?.name || '',
         position: this.initialState()?.position || '',
+        department: this.initialState()?.department || '',
         level: this.initialState()?.level || 'junior',
       });
     });
   }
+  get id() { return this.employeeForm.get('id')!; }
+
 
   get name() {
     return this.employeeForm.get('name')!;
   }
   get position() {
     return this.employeeForm.get('position')!;
+  }
+  get department() {
+    return this.employeeForm.get('department')!;
   }
   get level() {
     return this.employeeForm.get('level')!;

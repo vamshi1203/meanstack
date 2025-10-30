@@ -28,6 +28,10 @@ import { MatCardModule } from '@angular/material/card';
       </mat-card-header>
       <mat-card-content>
         <table mat-table [dataSource]="employees$()">
+          <ng-container matColumnDef="col-id">
+            <th mat-header-cell *matHeaderCellDef>ID</th>
+            <td mat-cell *matCellDef="let element">{{ element.id }}</td>
+          </ng-container>
           <ng-container matColumnDef="col-name">
             <th mat-header-cell *matHeaderCellDef>Name</th>
             <td mat-cell *matCellDef="let element">{{ element.name }}</td>
@@ -35,6 +39,10 @@ import { MatCardModule } from '@angular/material/card';
           <ng-container matColumnDef="col-position">
             <th mat-header-cell *matHeaderCellDef>Position</th>
             <td mat-cell *matCellDef="let element">{{ element.position }}</td>
+          </ng-container>
+          <ng-container matColumnDef="col-department">
+            <th mat-header-cell *matHeaderCellDef>Department</th>
+            <td mat-cell *matCellDef="let element">{{ element.department }}</td>
           </ng-container>
           <ng-container matColumnDef="col-level">
             <th mat-header-cell *matHeaderCellDef>Level</th>
@@ -71,8 +79,10 @@ import { MatCardModule } from '@angular/material/card';
 export class EmployeesListComponent implements OnInit {
   employees$ = {} as WritableSignal<Employee[]>;
   displayedColumns: string[] = [
+    'col-id',
     'col-name',
     'col-position',
+    'col-department',
     'col-level',
     'col-action',
   ];

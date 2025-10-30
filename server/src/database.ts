@@ -22,10 +22,16 @@ async function applySchemaValidation(db: mongodb.Db) {
     const jsonSchema = {
         $jsonSchema: {
             bsonType: "object",
-            required: ["name", "position", "level"],
+            required: ["id","name", "position", "department", "level"],
             additionalProperties: false,
             properties: {
-                _id: {},
+                _id: { 
+                    bsonType: "objectId"
+                },
+                id:{
+                    bsonType: "string",
+                    description: "'id' is required and is a string",
+                },
                 name: {
                     bsonType: "string",
                     description: "'name' is required and is a string",
@@ -34,6 +40,11 @@ async function applySchemaValidation(db: mongodb.Db) {
                     bsonType: "string",
                     description: "'position' is required and is a string",
                     minLength: 5
+                },
+                department: {
+                    bsonType: "string",
+                    description: "'department' is required and is a string",
+                    minLength: 2
                 },
                 level: {
                     bsonType: "string",

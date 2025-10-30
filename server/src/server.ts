@@ -7,24 +7,26 @@ import { employeeRouter } from "./employee.routes";
 // Load environment variables from the .env file, where the ATLAS_URI is configured
 dotenv.config();
 
-const { ATLAS_URI } = process.env;
+const { MONGO_URI } = process.env;
 
-if (!ATLAS_URI) {
+if (!MONGO_URI) {
   console.error(
     "No ATLAS_URI environment variable has been defined in config.env"
   );
   process.exit(1);
 }
 
-connectToDatabase(ATLAS_URI)
+connectToDatabase(MONGO_URI)
   .then(() => {
     const app = express();
     app.use(cors());
     app.use("/employees", employeeRouter);
 
     // start the Express server
-    app.listen(5200, () => {
-      console.log(`Server running at http://localhost:5200...`);
+    const port = Number(process.env.PORT) || 5000;
+    const host = "0.0.0.0";
+    app.listen(port, host, () => {
+      console.log(`Server running at http://${host}:${port}...`);
     });
   })
   .catch((error) => console.error(error));
